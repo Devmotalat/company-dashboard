@@ -198,17 +198,17 @@ function buildReport() {
   // ---- calculation guide
   html += '<div class="report-block">';
   html += sectionTitle(t('rep.calcEyebrow'), t('rep.calcTitle'), t('rep.calcSub'));
-  html += calcBlock('01', t('sales.totalRevenue'), t('rep.mRevenue'), 'Revenue = SUM(qty × unit price)',
+  html += calcBlock('01', t('sales.totalRevenue'), t('rep.mRevenue'), t('rep.fRevenue'),
     formatMoney(cur.revenue), tFill('rep.iRevenue', { growth: deltaText(revenueGrowth), previous: monthLabel(data.previousKey) }));
-  html += calcBlock('02', t('sales.totalOrders'), t('rep.mOrders'), 'Total Orders = COUNT(sales)',
+  html += calcBlock('02', t('sales.totalOrders'), t('rep.mOrders'), t('rep.fOrders'),
     formatNumber(cur.orders) + ' ' + t('common.orders'), tFill('rep.iOrders', { growth: deltaText(ordersGrowth), previous: monthLabel(data.previousKey) }));
-  html += calcBlock('03', t('sales.grossProfit'), t('rep.mProfit'), 'Gross Profit = Revenue − Cost',
+  html += calcBlock('03', t('sales.grossProfit'), t('rep.mProfit'), t('rep.fProfit'),
     formatMoney(cur.revenue) + ' − ' + formatMoney(cur.cost) + ' = ' + formatMoney(cur.profit),
     tFill('rep.iProfit', { growth: deltaText(profitGrowth) }));
-  html += calcBlock('04', t('sales.grossMargin'), t('rep.mMargin'), 'Profit Margin = (Gross Profit ÷ Revenue) × 100',
+  html += calcBlock('04', t('sales.grossMargin'), t('rep.mMargin'), t('rep.fMargin'),
     '(' + formatMoney(cur.profit) + ' ÷ ' + formatMoney(cur.revenue) + ') × 100 = ' + formatPercent(cur.margin),
     tFill('rep.iMargin', { margin: formatPercent(cur.margin), points: signedPoints(marginDifference) }));
-  html += calcBlock('05', t('sales.aov'), t('rep.mAov'), 'Average Order Value = Revenue ÷ Total Orders',
+  html += calcBlock('05', t('sales.aov'), t('rep.mAov'), t('rep.fAov'),
     formatMoney(cur.revenue) + ' ÷ ' + formatNumber(cur.orders) + ' = ' + formatMoney(cur.aov),
     tFill('rep.iAov', { growth: deltaText(aovGrowth), previous: monthLabel(data.previousKey) }));
   html += '</div>';
@@ -259,7 +259,7 @@ function buildReport() {
   for (var p = 0; p < Math.min(8, products.length); p++) {
     var prod = products[p];
     var share = cur.revenue ? (prod.revenue / cur.revenue) * 100 : 0;
-    html += '<tr><td class="name-cell">' + escapeHtml(prod.name) + '</td><td>' + escapeHtml(prod.category) + '</td>' +
+    html += '<tr><td class="name-cell">' + escapeHtml(prod.name) + '</td><td>' + escapeHtml(categoryName(prod.category)) + '</td>' +
       '<td class="num">' + prod.units + '</td>' +
       '<td class="num">' + formatMoney(prod.revenue) + '</td>' +
       '<td class="num">' + formatPercent(prod.margin) + '</td>' +
@@ -295,7 +295,7 @@ function buildReport() {
       continue;
     }
     attentionRows++;
-    html += '<tr><td class="name-cell">' + escapeHtml(item.name) + '</td><td>' + escapeHtml(item.category) + '</td>' +
+    html += '<tr><td class="name-cell">' + escapeHtml(item.name) + '</td><td>' + escapeHtml(categoryName(item.category)) + '</td>' +
       '<td class="num">' + item.stock + '</td><td>' + statusPill(stockStatus(item)) + '</td></tr>';
   }
   if (!attentionRows) {
@@ -370,9 +370,9 @@ function buildReport() {
     '<p>' + tFill('rep.f3text', { name: topCustomer ? escapeHtml(topCustomer.name) : '-', share: formatPercent(topShare) }) + '</p></div>';
   var topCategory = categoryTotals(db).length ? categoryTotals(db)[0] : null;
   html += '<div class="finding"><h4><span>04</span>' + t('rep.f4') + '</h4>' +
-    '<div class="mini">' + figure(t('common.category'), topCategory ? escapeHtml(topCategory.category) : '-') +
+    '<div class="mini">' + figure(t('common.category'), topCategory ? escapeHtml(categoryName(topCategory.category)) : '-') +
     figure(t('common.share'), topCategory ? formatPercent(topCategory.share) : '-') + '</div>' +
-    '<p>' + tFill('rep.f4text', { category: topCategory ? escapeHtml(topCategory.category) : '-', share: topCategory ? formatPercent(topCategory.share) : '-' }) + '</p></div>';
+    '<p>' + tFill('rep.f4text', { category: topCategory ? escapeHtml(categoryName(topCategory.category)) : '-', share: topCategory ? formatPercent(topCategory.share) : '-' }) + '</p></div>';
   html += '</div>';
   html += '</div>';
 
@@ -397,7 +397,7 @@ function signedNumber(value) {
 
 function signedPoints(value) {
   var sign = value > 0 ? '+' : '';
-  return '\u2066' + sign + value.toFixed(1) + ' pp\u2069';
+  return '\u2066' + sign + value.toFixed(1) + '\u2069 ' + t('common.pp');
 }
 
 function fillMonthSelect() {

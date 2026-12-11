@@ -22,7 +22,7 @@ function renderCategoryFilter() {
   var categories = allCategories(db);
   var html = '<option value="all">' + t('prod.allCategories') + '</option>';
   for (var i = 0; i < categories.length; i++) {
-    html += '<option value="' + escapeHtml(categories[i]) + '">' + escapeHtml(categories[i]) + '</option>';
+    html += '<option value="' + escapeHtml(categories[i]) + '">' + escapeHtml(categoryName(categories[i])) + '</option>';
   }
   select.innerHTML = html;
   select.value = categoryFilter;
@@ -49,7 +49,7 @@ function renderGrid() {
     html += '<article class="product-card">';
     html += '<div class="product-photo">' + categoryIcon(p.category) + badge + '</div>';
     html += '<div class="product-body">';
-    html += '<div class="product-cat">' + escapeHtml(p.category) + '</div>';
+    html += '<div class="product-cat">' + escapeHtml(categoryName(p.category)) + '</div>';
     html += '<div class="product-name">' + escapeHtml(p.name) + '</div>';
     html += '<div class="product-price">' + formatNumber(p.price) + ' <span>' + t('common.egp') + '</span></div>';
     html += '<div class="card-sub">' + tFill('store.stockLeft', { n: p.stock }) + '</div>';
@@ -197,7 +197,7 @@ function renderCart() {
         '<span class="thumb">' + categoryIcon(product.category) + '</span>' +
         '<div style="flex:1">' +
         '<div class="cart-line-name">' + escapeHtml(product.name) + '</div>' +
-        '<div class="cart-line-meta">' + escapeHtml(product.category) + ' · ' + cart[i].qty + ' × ' + formatMoney(product.price) + '</div>' +
+        '<div class="cart-line-meta">' + escapeHtml(categoryName(product.category)) + ' · ' + cart[i].qty + ' × ' + formatMoney(product.price) + '</div>' +
         '<button type="button" class="link-btn danger" data-remove="' + product.id + '" style="padding:0">' + t('store.remove') + '</button>' +
         '</div>' +
         '<div style="font-weight:600;font-size:12.5px">' + formatMoney(product.price * cart[i].qty) + '</div>' +

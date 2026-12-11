@@ -134,9 +134,9 @@ function renderCategory() {
   var legend = '';
   for (var r = 0; r < rows.length; r++) {
     var color = CHART_COLORS[r % CHART_COLORS.length];
-    segments.push({ label: rows[r].category, value: rows[r].revenue, color: color });
+    segments.push({ label: categoryName(rows[r].category), value: rows[r].revenue, color: color });
     legend += '<div class="legend-row"><span class="dot" style="background:' + color + '"></span><div>' +
-      '<div class="legend-name">' + escapeHtml(rows[r].category) + '</div>' +
+      '<div class="legend-name">' + escapeHtml(categoryName(rows[r].category)) + '</div>' +
       '<div class="legend-value">' + formatMoney(rows[r].revenue) + '</div></div>' +
       '<span class="legend-share">' + formatPercent(rows[r].share) + '</span></div>';
   }
@@ -296,7 +296,7 @@ function renderTopCustomers() {
     html += '<div class="top-customer">' +
       '<span class="rank">' + (i + 1) + '</span>' +
       '<div style="flex:1;min-width:0">' +
-      '<div class="perf-name">' + escapeHtml(c.name) + ' <span class="muted small">Customer ID ' + c.id + '</span></div>' +
+      '<div class="perf-name">' + escapeHtml(c.name) + ' <span class="muted small">' + t('common.customerId') + ' ' + c.id + '</span></div>' +
       '<div class="bar-track"><div class="bar-fill" style="width:' + Math.min(100, c.share).toFixed(1) + '%"></div></div>' +
       '</div>' +
       '<div class="perf-figures" style="gap:26px">' +

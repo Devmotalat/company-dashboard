@@ -45,6 +45,22 @@ var STRINGS = {
     'sidebar.language': 'Language',
     'sidebar.logout': 'Logout',
     'common.egp': 'EGP',
+    'common.vs': 'vs',
+    'common.pp': 'pp',
+    'common.customerId': 'Customer ID',
+    'cat.mobile': 'Mobile Devices',
+    'cat.computers': 'Computers',
+    'cat.displays': 'Displays',
+    'cat.office': 'Office Equipment',
+    'cat.storage': 'Storage',
+    'cat.accessories': 'Accessories',
+    'cat.power': 'Power',
+    'cat.networking': 'Networking',
+    'rep.fRevenue': 'Revenue = SUM(qty × unit price)',
+    'rep.fOrders': 'Total Orders = COUNT(sales)',
+    'rep.fProfit': 'Gross Profit = Revenue − Cost',
+    'rep.fMargin': 'Profit Margin = (Gross Profit ÷ Revenue) × 100',
+    'rep.fAov': 'Average Order Value = Revenue ÷ Total Orders',
     'common.orders': 'orders',
     'common.products': 'products',
     'common.units': 'units',
@@ -414,6 +430,22 @@ var STRINGS = {
     'sidebar.language': 'اللغة',
     'sidebar.logout': 'تسجيل الخروج',
     'common.egp': 'جنيه',
+    'common.vs': 'مقابل',
+    'common.pp': 'نقطة مئوية',
+    'common.customerId': 'رقم العميل',
+    'cat.mobile': 'الأجهزة المحمولة',
+    'cat.computers': 'الحاسبات',
+    'cat.displays': 'الشاشات',
+    'cat.office': 'معدات المكتب',
+    'cat.storage': 'وحدات التخزين',
+    'cat.accessories': 'الملحقات',
+    'cat.power': 'الطاقة',
+    'cat.networking': 'الشبكات',
+    'rep.fRevenue': 'الإيراد = مجموع (الكمية × سعر الوحدة)',
+    'rep.fOrders': 'إجمالي الطلبات = عدد الصفقات',
+    'rep.fProfit': 'إجمالي الربح = الإيراد − التكلفة',
+    'rep.fMargin': 'هامش الربح = (إجمالي الربح ÷ الإيراد) × 100',
+    'rep.fAov': 'متوسط قيمة الطلب = الإيراد ÷ إجمالي الطلبات',
     'common.orders': 'طلب',
     'common.products': 'منتج',
     'common.units': 'وحدة',
@@ -934,6 +966,25 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+// Category names are stored on the product in English. The screen shows them
+// in the language that is selected, and anything the map does not know is
+// printed exactly as it was stored.
+var CATEGORY_KEYS = {
+  'Mobile Devices': 'cat.mobile',
+  'Computers': 'cat.computers',
+  'Displays': 'cat.displays',
+  'Office Equipment': 'cat.office',
+  'Storage': 'cat.storage',
+  'Accessories': 'cat.accessories',
+  'Power': 'cat.power',
+  'Networking': 'cat.networking'
+};
+
+function categoryName(name) {
+  var key = CATEGORY_KEYS[name];
+  return key ? t(key) : name;
+}
+
 function categoryIcon(category) {
   return CATEGORY_ICONS[category] || ICONS.box;
 }
@@ -967,11 +1018,17 @@ function deltaHtml(value, suffix) {
   return '<span class="delta ' + cls + '">' + deltaText(value) + (suffix ? ' ' + suffix : '') + '</span>';
 }
 
+// "2026-08 vs 2026-07". Each month is wrapped in an isolate so the pair stays
+// in one piece on a right to left page, and the word between them follows the
+// language.
 function monthFooter(current, previous) {
   if (!current) {
     return '';
   }
-  return current + (previous ? ' vs ' + previous : '');
+  if (!previous) {
+    return '\u2066' + current + '\u2069';
+  }
+  return '\u2066' + current + '\u2069 ' + t('common.vs') + ' \u2066' + previous + '\u2069';
 }
 
 function statusPill(status) {

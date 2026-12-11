@@ -30,7 +30,7 @@ function renderCategoryFilter() {
   var categories = allCategories(db);
   var html = '<option value="all">' + t('prod.allCategories') + '</option>';
   for (var i = 0; i < categories.length; i++) {
-    html += '<option value="' + escapeHtml(categories[i]) + '">' + escapeHtml(categories[i]) + '</option>';
+    html += '<option value="' + escapeHtml(categories[i]) + '">' + escapeHtml(categoryName(categories[i])) + '</option>';
   }
   select.innerHTML = html;
   select.value = categoryFilter;
@@ -45,7 +45,7 @@ function renderTable() {
       continue;
     }
     if (searchText) {
-      var haystack = (p.id + ' ' + p.name + ' ' + p.category).toLowerCase();
+      var haystack = (p.id + ' ' + p.name + ' ' + p.category + ' ' + categoryName(p.category)).toLowerCase();
       if (haystack.indexOf(searchText) === -1) {
         continue;
       }
@@ -55,7 +55,7 @@ function renderTable() {
       '<td class="muted">' + p.id + '</td>' +
       '<td class="name-cell"><span class="thumb" style="width:26px;height:26px;display:inline-flex;vertical-align:middle;margin-inline-end:8px">' +
       categoryIcon(p.category) + '</span>' + escapeHtml(p.name) + '</td>' +
-      '<td>' + escapeHtml(p.category) + '</td>' +
+      '<td>' + escapeHtml(categoryName(p.category)) + '</td>' +
       '<td class="num">' + formatMoney(p.price) + '</td>' +
       '<td class="num">' + formatMoney(p.cost) + '</td>' +
       '<td class="num">' + p.stock + '</td>' +
@@ -106,7 +106,7 @@ function openProductForm(productId) {
   var categoryOptions = '';
   for (var i = 0; i < categories.length; i++) {
     var selected = product && product.category === categories[i] ? ' selected' : '';
-    categoryOptions += '<option value="' + escapeHtml(categories[i]) + '"' + selected + '>' + escapeHtml(categories[i]) + '</option>';
+    categoryOptions += '<option value="' + escapeHtml(categories[i]) + '"' + selected + '>' + escapeHtml(categoryName(categories[i])) + '</option>';
   }
 
   var backdrop = document.createElement('div');

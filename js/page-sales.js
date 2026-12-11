@@ -75,14 +75,14 @@ function renderInsights() {
     },
     {
       eyebrow: t('sales.opportunity'),
-      title: topCategory ? topCategory.category : '-',
+      title: topCategory ? categoryName(topCategory.category) : '-',
       note: formatMoney(topProfit) + ' ' + t('sales.opportunityText'),
       tone: 'pill-green'
     },
     {
       eyebrow: t('sales.risk'),
       title: balanced ? t('sales.riskBalanced') : t('sales.riskConcentrated'),
-      note: (topCategory ? topCategory.category : '-') + ' ' + tFill('sales.riskText', { share: formatPercent(share) }),
+      note: (topCategory ? categoryName(topCategory.category) : '-') + ' ' + tFill('sales.riskText', { share: formatPercent(share) }),
       tone: balanced ? 'pill-amber' : 'pill-red'
     }
   ];
