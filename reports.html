@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+</head>
+<body>
+
+<div id="sidebar"></div>
+
+<main class="main">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="rep.eyebrow">Management Reporting</div>
+      <h1 class="page-title" data-i18n="rep.title">Reports</h1>
+      <p class="page-sub" data-i18n="rep.sub">Monthly management analysis with clear, verifiable calculations.</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="printBtn" data-i18n="rep.print">Print / Save PDF</button>
+  </div>
+
+  <div class="card no-print">
+    <div class="card-head">
+      <div>
+        <div class="card-title" data-i18n="rep.period">Report Period</div>
+        <div class="card-sub" data-i18n="rep.periodSub">Select a month and compare it with the previous calendar month.</div>
+      </div>
+    </div>
+    <div class="report-toolbar">
+      <div class="field" style="width:180px">
+        <label data-i18n="rep.type">Period Type</label>
+        <select id="periodType">
+          <option value="monthly" data-i18n="rep.monthly">Monthly Report</option>
+        </select>
+      </div>
+      <div class="field" style="width:180px">
+        <label data-i18n="rep.month">Report Month</label>
+        <select id="monthSelect"></select>
+      </div>
+      <button type="button" class="btn btn-primary" id="generateBtn" data-i18n="rep.generate">Generate Report</button>
+      <button type="button" class="btn" id="exportBtn" style="margin-inline-start:auto" data-i18n="rep.export">Export data</button>
+      <button type="button" class="btn" id="importBtn" data-i18n="rep.import">Import data</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      <button type="button" class="btn" id="resetBtn" data-i18n="rep.reset">Reset demo data</button>
+    </div>
+  </div>
+
+  <div class="report-doc" id="reportDoc"></div>
+
+</main>
+
+<script src="js/page-reports.js"></script>
+</body>
+</html>

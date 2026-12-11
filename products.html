@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+</head>
+<body>
+
+<div id="sidebar"></div>
+
+<main class="main">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="prod.eyebrow">Inventory Management</div>
+      <h1 class="page-title" data-i18n="prod.title">Products</h1>
+      <p class="page-sub" data-i18n="prod.sub">Control product records, pricing and stock availability.</p>
+    </div>
+  </div>
+
+  <div class="kpi-row four" id="productKpis" style="margin-bottom:20px"></div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <span class="eyebrow" data-i18n="prod.recordsEyebrow">Product Records</span>
+        <div class="card-title" data-i18n="prod.records">Product Inventory</div>
+        <div class="card-sub" data-i18n="prod.recordsSub">Manage product information, prices and available stock</div>
+      </div>
+      <button type="button" class="btn btn-primary" id="addProductBtn">+ <span data-i18n="prod.add">Add Product</span></button>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchBox" class="search" data-i18n-placeholder="prod.searchPlaceholder" placeholder="Search by product ID, name or category">
+      <select id="categoryFilter" style="margin-inline-start:auto"></select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th data-i18n="prod.id">Product ID</th>
+            <th data-i18n="prod.name">Product</th>
+            <th data-i18n="common.category">Category</th>
+            <th class="num" data-i18n="common.price">Selling Price</th>
+            <th class="num" data-i18n="common.cost">Cost Price</th>
+            <th class="num" data-i18n="common.stock">Stock</th>
+            <th data-i18n="common.status">Status</th>
+            <th data-i18n="prod.actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="section" style="margin-top:20px">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="forecast.eyebrow">Forecasting</span>
+      <h2 data-i18n="prod.recoTitle">Inventory Recommendations</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title" data-i18n="prod.recoTitle">Inventory Recommendations</div>
+          <div class="card-sub" data-i18n="prod.recoSub">What to reorder, based on how fast each product sells</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th data-i18n="common.product">Product</th>
+              <th class="num" data-i18n="common.stock">Stock</th>
+              <th class="num" data-i18n="prod.dailyRate">Per Day</th>
+              <th class="num" data-i18n="prod.cover">Days of Cover</th>
+              <th class="num" data-i18n="prod.reorder">Suggested Reorder</th>
+              <th data-i18n="prod.urgency">Urgency</th>
+              <th data-i18n="prod.reason">Reason</th>
+            </tr>
+          </thead>
+          <tbody id="recoRows"></tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:12px" data-i18n="prod.recoNote"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/page-products.js"></script>
+</body>
+</html>

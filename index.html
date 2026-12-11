@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+</head>
+<body class="login-page">
+
+<form class="login-card" id="loginForm" autocomplete="off">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="login-mark"><span style="width:22px;height:22px;display:block"></span></div>
+    <select id="loginLang" class="lang-select" style="width:auto;background:#f6f9fd;color:#12294a;border-color:#e5ebf3">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+
+  <h1 data-i18n="login.title">Welcome Back</h1>
+  <p class="page-sub" data-i18n="login.sub">Please login to your account</p>
+
+  <div class="form-error" id="loginError" data-i18n="login.error">Wrong email or password.</div>
+
+  <div class="field">
+    <label for="email" data-i18n="login.email">Email</label>
+    <input type="email" id="email" value="admin@company.com">
+  </div>
+
+  <div class="field">
+    <label for="password" data-i18n="login.password">Password</label>
+    <div style="position:relative">
+      <input type="password" id="password" value="admin123">
+      <button type="button" id="eyeBtn" style="position:absolute;inset-inline-end:8px;top:6px;border:0;background:none;font-size:11px;color:#66748c">show</button>
+    </div>
+  </div>
+
+  <div class="login-row">
+    <a href="#" id="forgotLink" data-i18n="login.forgot">Forgot password?</a>
+  </div>
+
+  <button type="submit" class="btn btn-primary" data-i18n="login.button">Login</button>
+
+  <div class="demo-note">
+    <b data-i18n="login.demoTitle">Demo account</b><br>
+    <span data-i18n="login.demoText"></span>
+  </div>
+</form>
+
+<script src="js/login.js"></script>
+</body>
+</html>

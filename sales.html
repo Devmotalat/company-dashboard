@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+</head>
+<body>
+
+<div id="sidebar"></div>
+
+<main class="main">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="sales.eyebrow">Sales Analysis</div>
+      <h1 class="page-title" data-i18n="sales.title">Sales</h1>
+      <p class="page-sub" data-i18n="sales.sub">Every recorded transaction, with the profit it produced.</p>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="salesKpis" style="margin-bottom:20px"></div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="dashboard.eyebrow">Management</span>
+      <h2 data-i18n="sales.insightsSub">Positive signals, opportunities and risks</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="grid-3" id="insightCards"></div>
+  </section>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <span class="eyebrow" data-i18n="sales.transactionsEyebrow">Transactions</span>
+        <div class="card-title" data-i18n="sales.transactionsTitle">Sales Transactions</div>
+        <div class="card-sub" data-i18n="sales.sub">Every recorded transaction, with the profit it produced.</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchBox" class="search" data-i18n-placeholder="sales.searchPlaceholder" placeholder="Search by sale, customer or product">
+      <select id="monthFilter" style="margin-inline-start:auto"></select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th data-i18n="sales.saleId">Sale ID</th>
+            <th data-i18n="common.date">Date</th>
+            <th data-i18n="common.customer">Customer</th>
+            <th data-i18n="common.product">Product</th>
+            <th class="num" data-i18n="common.qty">Qty</th>
+            <th class="num" data-i18n="sales.unitPrice">Unit Price</th>
+            <th class="num" data-i18n="common.revenue">Revenue</th>
+            <th class="num" data-i18n="sales.productCost">Product Cost</th>
+            <th class="num" data-i18n="sales.gp">Gross Profit</th>
+          </tr>
+        </thead>
+        <tbody id="saleRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/page-sales.js"></script>
+</body>
+</html>

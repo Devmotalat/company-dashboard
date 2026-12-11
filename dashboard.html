@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+</head>
+<body>
+
+<div id="sidebar"></div>
+
+<main class="main">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="dashboard.eyebrow">Management</div>
+      <h1 class="page-title" data-i18n="dashboard.title">Dashboard</h1>
+      <p class="page-sub" data-i18n="dashboard.sub">A clear view of your company performance.</p>
+    </div>
+    <span class="status-pill"><span class="dot"></span><span data-i18n="dashboard.active">System Active</span></span>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="snapshot.eyebrow">Company Snapshot</span>
+      <h2 data-i18n="snapshot.title">Executive Overview</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="kpi-row" id="kpiRow"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="perf.eyebrow">Performance</span>
+      <h2 data-i18n="perf.title">Sales Performance</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="grid-wide">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="perf.trend">Monthly Sales Trend</div>
+            <div class="card-sub" data-i18n="perf.trendSub">Monthly sales activity</div>
+          </div>
+          <div class="segmented" id="metricSwitch"></div>
+        </div>
+        <div class="chart-topline"><span id="trendAxisLabel"></span><span id="trendUnit"></span></div>
+        <div class="chart" id="trendChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow" data-i18n="perf.revenueMix">Revenue Mix</span>
+            <div class="card-title" data-i18n="perf.byCategory">Revenue by Category</div>
+          </div>
+          <span class="card-note" data-i18n="perf.byCategorySub">Revenue distribution by product category</span>
+        </div>
+        <div class="donut-wrap">
+          <div class="chart" id="categoryDonut"></div>
+          <div class="chart-legend" id="categoryLegend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title" data-i18n="perf.momentum">Sales Growth Momentum</div>
+          <div class="card-sub" data-i18n="perf.momentumSub">Month-over-month revenue growth</div>
+        </div>
+        <div id="momentumLatest" class="latest-growth"></div>
+      </div>
+      <div class="chart-topline"><span data-i18n="perf.growthPct">Revenue Growth %</span><span data-i18n="perf.months">Months</span></div>
+      <div class="chart" id="momentumChart"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="forecast.eyebrow">Forecasting</span>
+      <h2 data-i18n="forecast.title">Sales Forecast</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="grid-wide">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="forecast.title">Sales Forecast</div>
+            <div class="card-sub" data-i18n="forecast.sub">Next three months estimated from the recorded months</div>
+          </div>
+          <span class="pill pill-amber" data-i18n="forecast.badge">Estimate</span>
+        </div>
+        <div class="chart" id="forecastChart"></div>
+        <div class="chart-legend" id="forecastLegend" style="flex-direction: row; gap: 18px; margin-top: 6px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" data-i18n="forecast.assumptions">Assumptions</div>
+        </div>
+        <div id="forecastFacts"></div>
+        <ul class="assumptions">
+          <li data-i18n="forecast.a1"></li>
+          <li data-i18n="forecast.a2"></li>
+          <li data-i18n="forecast.a3"></li>
+          <li data-i18n="forecast.a4"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="products.eyebrow">Products</span>
+      <h2 data-i18n="products.healthTitle">Product &amp; Inventory Health</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="grid-narrow">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="products.perfTitle">Product Performance</div>
+            <div class="card-sub" data-i18n="products.perfSub">Four distinct performance views</div>
+          </div>
+        </div>
+        <div class="perf-list" id="productPerf"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="products.inventoryHealth">Inventory Health</div>
+            <div class="card-sub" data-i18n="products.inventorySub">Current product availability</div>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <div class="chart" id="inventoryDonut"></div>
+          <div class="chart-legend" id="inventoryLegend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow" data-i18n="customers.eyebrow">Customers</span>
+      <h2 data-i18n="customers.intelTitle">Customer Intelligence</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="grid-narrow">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" data-i18n="customers.topTitle">Top Customers Performance</div>
+            <div class="card-sub" data-i18n="customers.topSub">Top five customers by total revenue</div>
+          </div>
+        </div>
+        <div id="topCustomers"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" data-i18n="customers.health">Customer Health</div>
+        </div>
+        <div class="tiles" id="customerHealth"></div>
+        <div class="note" style="margin-top: 12px;" data-i18n="cust.note"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/page-dashboard.js"></script>
+</body>
+</html>

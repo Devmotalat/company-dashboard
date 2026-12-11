@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+</head>
+<body>
+
+<div id="sidebar"></div>
+
+<main class="main">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="cust.eyebrow">Customer Activity</div>
+      <h1 class="page-title" data-i18n="cust.title">Customers</h1>
+      <p class="page-sub" data-i18n="cust.sub">Every customer recorded in the system.</p>
+    </div>
+  </div>
+
+  <div class="kpi-mini-row" id="customerKpis"></div>
+
+  <div id="directory">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow" data-i18n="cust.eyebrow">Customer Activity</span>
+          <div class="card-title" data-i18n="cust.overview">Customer Overview</div>
+          <div class="card-sub" data-i18n="cust.overviewSub">Based on recorded sales activity</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchBox" class="search" data-i18n-placeholder="cust.searchPlaceholder" placeholder="Search customer...">
+        <select id="statusFilter" style="margin-inline-start:auto">
+          <option value="all" data-i18n="cust.all">All Customers</option>
+          <option value="active" data-i18n="cust.activeOnly">Active only</option>
+          <option value="inactive" data-i18n="cust.inactiveOnly">Inactive only</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th data-i18n="common.customer">Customer</th>
+              <th data-i18n="cust.phone">Phone</th>
+              <th data-i18n="cust.city">City</th>
+              <th class="num" data-i18n="cust.orders">Orders</th>
+              <th class="num" data-i18n="cust.spent">Total Spent</th>
+              <th data-i18n="cust.last">Last Purchase</th>
+              <th data-i18n="common.status">Status</th>
+              <th data-i18n="cust.details">Details</th>
+            </tr>
+          </thead>
+          <tbody id="customerRows"></tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:12px" data-i18n="cust.note"></div>
+    </div>
+  </div>
+
+  <div id="detail" style="display:none"></div>
+
+</main>
+
+<script src="js/page-customers.js"></script>
+</body>
+</html>

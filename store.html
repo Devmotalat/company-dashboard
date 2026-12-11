@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store - Company Performance</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+</head>
+<body>
+
+<div id="sidebar"></div>
+
+<main class="main">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow" data-i18n="store.eyebrow">Sales Operations</div>
+      <h1 class="page-title" data-i18n="store.title">Admin Store</h1>
+      <p class="page-sub" data-i18n="store.sub">Select products, create orders and update the business data.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="text-align:end">
+        <div class="eyebrow" data-i18n="store.admin">Admin Account</div>
+        <div style="font-weight:600;font-size:13px" data-i18n="store.adminRole">Company Administrator</div>
+      </div>
+      <button type="button" class="btn" id="cartBtn">
+        <span data-i18n="store.cart">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="store-hero">
+    <div>
+      <h2 data-i18n="store.heroTitle">Admin Sales Store</h2>
+      <p data-i18n="store.heroSub">Select products · Create orders · Update business data</p>
+    </div>
+  </div>
+
+  <div class="store-layout">
+    <div>
+      <div class="toolbar">
+        <input type="search" id="searchBox" class="search" data-i18n-placeholder="store.searchPlaceholder" placeholder="Search by product name...">
+        <select id="categoryFilter" style="margin-inline-start:auto"></select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <aside class="cart-panel" id="cartPanel">
+      <div class="card" id="cartCard"></div>
+    </aside>
+  </div>
+
+</main>
+
+<script src="js/page-store.js"></script>
+</body>
+</html>
