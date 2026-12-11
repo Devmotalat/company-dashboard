@@ -6,6 +6,10 @@ var DB_KEY = 'cps_database_v1';
 var SESSION_KEY = 'cps_session';
 var LANG_KEY = 'cps_language';
 
+// The one demo account. The login page compares what is typed with these
+// values, and a stored session only counts if it carries this email.
+var DEMO_ACCOUNT = 'admin@company.com';
+
 function copyObject(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -57,9 +61,17 @@ function resetDb() {
   return loadDb();
 }
 
+// A session only counts when it is the record this app wrote: a stored object
+// carrying the demo email. A missing, broken or hand-made value means the
+// visitor is not logged in.
 function isLoggedIn() {
   try {
-    return localStorage.getItem(SESSION_KEY) !== null;
+    var raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) {
+      return false;
+    }
+    var session = JSON.parse(raw);
+    return !!session && session.email === DEMO_ACCOUNT;
   } catch (err) {
     return false;
   }

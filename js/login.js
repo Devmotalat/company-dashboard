@@ -1,14 +1,13 @@
 // Login page. There is no server, so the check is a simple comparison with
 // the demo account that is printed on the card itself.
 
-var DEMO_EMAIL = 'admin@company.com';
 var DEMO_PASSWORD = 'admin123';
 
 document.querySelector('.login-mark').innerHTML = ICONS.logo;
 
-if (isLoggedIn()) {
-  location.replace('dashboard.html');
-}
+// The form is always shown and never filled in or sent for the visitor. The
+// account is printed on the card below it so it can be typed during a demo.
+document.getElementById('email').focus();
 
 var langSelect = document.getElementById('loginLang');
 langSelect.value = getLang();
@@ -38,14 +37,17 @@ document.getElementById('forgotLink').onclick = function (event) {
 
 document.getElementById('loginForm').onsubmit = function (event) {
   event.preventDefault();
+  document.getElementById('loginError').style.display = 'none';
   var email = document.getElementById('email').value.trim().toLowerCase();
   var password = document.getElementById('password').value;
   var errorBox = document.getElementById('loginError');
 
-  if (email === DEMO_EMAIL && password === DEMO_PASSWORD) {
+  if (email === DEMO_ACCOUNT && password === DEMO_PASSWORD) {
     logIn(email);
     location.href = 'dashboard.html';
   } else {
     errorBox.style.display = 'block';
+    document.getElementById('password').value = '';
+    document.getElementById('password').focus();
   }
 };

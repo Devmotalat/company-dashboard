@@ -103,7 +103,7 @@ var STRINGS = {
     'login.button': 'Login',
     'login.error': 'Wrong email or password.',
     'login.demoTitle': 'Demo account',
-    'login.demoText': 'Email admin@company.com and password admin123. The credentials are shown here on purpose because this copy runs on your own computer.',
+    'login.demoText': 'Email admin@company.com and password admin123. These are demo credentials for the project review, not a real account.',
 
     'dashboard.eyebrow': 'Management',
     'dashboard.title': 'Dashboard',
@@ -488,7 +488,7 @@ var STRINGS = {
     'login.button': 'تسجيل الدخول',
     'login.error': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
     'login.demoTitle': 'حساب تجريبي',
-    'login.demoText': 'البريد admin@company.com وكلمة المرور admin123. البيانات مكتوبة هنا لأن هذه النسخة تعمل على جهازك فقط.',
+    'login.demoText': 'البريد admin@company.com وكلمة المرور admin123. هذه بيانات حساب تجريبي لعرض المشروع وليست حساباً حقيقياً.',
 
     'dashboard.eyebrow': 'الإدارة',
     'dashboard.title': 'لوحة المعلومات',
@@ -905,6 +905,15 @@ function initShell(active) {
   buildSidebar(active);
   buildMobileBar();
   applyLanguage();
+
+  // The back button can bring a page back from the browser cache without
+  // running the code above again, so check the session once more on show.
+  window.addEventListener('pageshow', function () {
+    if (!isLoggedIn()) {
+      location.replace('index.html');
+    }
+  });
+
   return true;
 }
 
