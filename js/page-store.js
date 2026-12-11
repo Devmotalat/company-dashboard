@@ -149,6 +149,13 @@ function updateCartCount() {
     count += cart[i].qty;
   }
   document.getElementById('cartCount').textContent = count;
+
+  // the phone bar only shows while there is something in the cart
+  var bar = document.getElementById('cartBar');
+  if (bar) {
+    bar.classList.toggle('is-empty', count === 0);
+    document.getElementById('cartBarValue').textContent = formatMoney(cartTotal());
+  }
 }
 
 function renderCart() {
@@ -332,6 +339,10 @@ function confirmOrder() {
   renderCart();
 }
 
+function scrollToCart() {
+  document.getElementById('cartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderPage() {
   pageTitle('page.title.store');
   renderCategoryFilter();
@@ -355,7 +366,6 @@ if (initShell('store')) {
     renderGrid();
   };
 
-  document.getElementById('cartBtn').onclick = function () {
-    document.getElementById('cartPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  document.getElementById('cartBtn').onclick = scrollToCart;
+  document.getElementById('cartBarBtn').onclick = scrollToCart;
 }

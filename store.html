@@ -11,7 +11,7 @@
 <script src="js/ui.js"></script>
 <script src="js/charts.js"></script>
 </head>
-<body>
+<body class="page-store">
 
 <div id="sidebar"></div>
 
@@ -54,6 +54,15 @@
     <aside class="cart-panel" id="cartPanel">
       <div class="card" id="cartCard"></div>
     </aside>
+  </div>
+
+  <!-- phone only: keeps the cart one tap away while the product list scrolls -->
+  <div class="cart-bar is-empty" id="cartBar">
+    <div>
+      <div class="cart-bar-label" data-i18n="store.cart">Cart</div>
+      <div class="cart-bar-value" id="cartBarValue">0 EGP</div>
+    </div>
+    <button type="button" class="btn btn-primary" id="cartBarBtn" data-i18n="store.openCart">Open cart</button>
   </div>
 
 </main>

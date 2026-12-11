@@ -222,6 +222,7 @@ function renderPage() {
   renderCategoryFilter();
   renderTable();
   renderRecommendations();
+  wrapTables();
 }
 
 window.renderPage = renderPage;

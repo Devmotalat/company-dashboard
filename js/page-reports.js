@@ -380,6 +380,7 @@ function buildReport() {
   html += '</div>';
 
   document.getElementById('reportDoc').innerHTML = html;
+  wrapTables();
 }
 
 // ----------------------------------------------------------------- helpers

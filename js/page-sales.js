@@ -163,6 +163,7 @@ function renderPage() {
   renderInsights();
   renderMonthFilter();
   renderTable();
+  wrapTables();
 }
 
 window.renderPage = renderPage;

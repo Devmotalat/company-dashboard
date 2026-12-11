@@ -276,6 +276,7 @@ var STRINGS = {
     'store.admin': 'Admin Account',
     'store.adminRole': 'Company Administrator',
     'store.cart': 'Cart',
+    'store.openCart': 'Open cart',
     'store.heroTitle': 'Admin Sales Store',
     'store.heroSub': 'Select products · Create orders · Update business data',
     'store.searchPlaceholder': 'Search by product name...',
@@ -644,6 +645,7 @@ var STRINGS = {
     'store.admin': 'حساب المدير',
     'store.adminRole': 'مدير الشركة',
     'store.cart': 'السلة',
+    'store.openCart': 'افتح السلة',
     'store.heroTitle': 'متجر مبيعات الإدارة',
     'store.heroSub': 'اختر المنتجات · أنشئ الطلبات · حدّث بيانات العمل',
     'store.searchPlaceholder': 'ابحث باسم المنتج...',
@@ -869,8 +871,57 @@ function initShell(active) {
     return false;
   }
   buildSidebar(active);
+  buildMobileBar();
   applyLanguage();
   return true;
+}
+
+// On a phone the sidebar would cover the whole screen, so it slides in from the
+// side behind a menu button. Both the bar and the shade are hidden on desktop
+// by the stylesheet, so the wide layout does not change.
+function buildMobileBar() {
+  var bar = document.createElement('div');
+  bar.className = 'mobile-bar';
+  bar.innerHTML =
+    '<button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+    '<path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+    '<div><div class="brand-name" data-i18n="brand.name">' + t('brand.name') + '</div>' +
+    '<span class="brand-sub" data-i18n="brand.sub">' + t('brand.sub') + '</span></div>';
+
+  var shade = document.createElement('div');
+  shade.className = 'sidebar-shade';
+  shade.id = 'sidebarShade';
+
+  var main = document.querySelector('.main');
+  document.body.insertBefore(bar, main);
+  document.body.insertBefore(shade, main);
+
+  document.getElementById('menuBtn').onclick = function () {
+    var open = document.body.classList.toggle('nav-open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  shade.onclick = function () {
+    document.body.classList.remove('nav-open');
+    document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+  };
+}
+
+// A wide table would push the whole page sideways on a phone. Each one gets its
+// own scroll box instead. On desktop the box is exactly as wide as the table,
+// so nothing moves.
+function wrapTables() {
+  var tables = document.querySelectorAll('table.table');
+  for (var i = 0; i < tables.length; i++) {
+    var table = tables[i];
+    if (table.parentNode && table.parentNode.className === 'table-wrap') {
+      continue;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  }
 }
 
 // ---------------------------------------------------------------- helpers

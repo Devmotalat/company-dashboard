@@ -2,6 +2,13 @@
 // works with no internet connection. Each function draws into a container
 // element and returns nothing.
 
+// Charts are drawn in a fixed coordinate space and then scaled by CSS. On a
+// narrow screen that scaling would shrink the labels to nothing, so the
+// drawing width follows the window instead.
+function chartWidth() {
+  return window.innerWidth < 720 ? Math.max(300, window.innerWidth - 92) : 720;
+}
+
 var CHART_COLORS = ['#1aa79a', '#e0a13b', '#d9534f', '#2f6fb5', '#7a8fa8', '#8e6fc4', '#3fa8d8', '#c98a3f'];
 
 function niceStep(raw) {
@@ -32,7 +39,7 @@ function svgText(x, y, text, options) {
 
 function renderBarChart(box, data, options) {
   var opts = options || {};
-  var width = 720;
+  var width = chartWidth();
   var height = opts.height || 250;
   var padLeft = 54;
   var padRight = 10;
@@ -88,7 +95,7 @@ function renderBarChart(box, data, options) {
 // can be dashed (used for the growth chart baseline).
 function renderLineChart(box, data, options) {
   var opts = options || {};
-  var width = 720;
+  var width = chartWidth();
   var height = opts.height || 220;
   var padLeft = 54;
   var padRight = 14;
@@ -230,7 +237,7 @@ function renderDonut(box, segments, options) {
 // parts need different styles.
 function renderForecastChart(box, history, forecast, options) {
   var opts = options || {};
-  var width = 720;
+  var width = chartWidth();
   var height = opts.height || 250;
   var padLeft = 54;
   var padRight = 14;
